@@ -4,7 +4,7 @@
 if [ ! -f Makefile ]; then
 	echo "Please run './generate_project_from_evt.sh <part>' first."
   exit
-fi 
+fi
 
 PART_LIST="./parts-list.txt"
 
@@ -15,7 +15,10 @@ if [ $# -ne 1 ]; then
   while IFS= read -r line
   do
     part=$(echo "$line"|awk -F ' ' '{print $1}'| tr '[:upper:]' '[:lower:]')
-    echo "$part"
+    # Ignore parts beginning with # (i.e. comments)
+    if [[ ! "$part" == "#"* ]]; then
+      echo "$part"
+    fi
   done < "$PART_LIST"
   exit
 fi
@@ -119,4 +122,6 @@ fi
 if [[ $PART = ch32l1*  ]]; then
   setpart ch32l1
 fi
+
+echo $PART>part
 
